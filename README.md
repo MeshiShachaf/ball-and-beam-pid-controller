@@ -1,8 +1,46 @@
-# 4th Order Control System - Beam Balancing
+# 4th-Order Control System: Ball & Beam Balancer
 
-Compilation of files for a 4th order nested control system for balancing a ball on a beam at specified positions. PID controller is the primary implemented control law.
+A nested closed-loop PID control system built in C++ on Arduino to balance and position a ball along a beam with **±2 cm positioning accuracy**. Developed for Advanced Mechatronics at Santa Clara University.
+
+## Demonstration Videos
+
+### 1. Closed-Loop Position Tracking Run
+
+https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/beam_balancer_run.mp4
+
+
+### 2. External Disturbance Rejection Response
+
+https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/system_response_disterbance.mp4
+
+
+---
+
+## System Overview & Control Architecture
+Controlling a ball on a beam is an inherently unstable, 4th-order electromechanical system (ball acceleration $\ddot{x}$ depends on beam angle $\theta$, while $\ddot{\theta}$ depends on servo torque). To stabilize the ball at arbitrary setpoints, we implemented a **cascaded (nested) PID architecture**:
+
+- **Outer Loop (Position Control):** Reads ball distance along the beam via a **Time-of-Flight (ToF) sensor** and computes the target beam angle required to eliminate position error.
+- **Inner Loop (Beam Angle Control):** Drives a **micro servo actuator** to track the target beam angle rapidly and reject mechanical disturbances.
+
+---
+
+## Hardware & Fabrication
+- **Microcontroller:** Arduino (C++ real-time control loop)
+- **Sensors:** Time-of-Flight (ToF) distance sensor
+- **Actuators:** Micro servo motor
+- **Mechanical Structure:** Custom laser-cut linkages and structural beam paired with a 3D-printed counterweight/coin bucket (files located in `hardware/`).
+
+---
+
+## Repository Structure
+
+- **`firmware/`** — Arduino C++ sketches for inner-loop angle tuning and full nested position control.
+- **`hardware/`** — Laser-cutting vector files (`.svg`) and 3D-printable parts (`.3mf`).
+- **`docs/`** — Final project presentation and system analysis covering transfer function modeling, controller tuning, and validation results.
+- **`media/`** — Benchtop testing and disturbance-rejection demonstration videos.
+
+---
 
 ## Authors
-
-- Meshi Shachaf
-- Daniel E. Licht (lichtphyz@gmail.com)
+- **Meshi Shachaf** — [LinkedIn](https://linkedin.com) | [GitHub](https://github.com)
+- **Daniel E. Licht** (`lichtphyz@gmail.com`)
