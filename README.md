@@ -6,12 +6,12 @@ A nested closed-loop PID control system built in C++ on Arduino to balance and p
 
 ### 1. Closed-Loop Position Tracking Run
 
-https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/beam_balancer_run.mp4
+https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/beam_balancer_run.mp4?raw=true
 
 
 ### 2. External Disturbance Rejection Response
 
-https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/system_response_disterbance.mp4
+https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/system_response_disterbance.mp4?raw=true
 
 
 ---
@@ -42,5 +42,5 @@ Controlling a ball on a beam is an inherently unstable, 4th-order electromechani
 ---
 
 ## Authors
-- **Meshi Shachaf** — [LinkedIn](https://linkedin.com) | [GitHub](https://github.com)
+- **Meshi Shachaf** — [LinkedIn](https://www.linkedin.com/in/meshi-shachaf-mechanical-engineer/) | [GitHub](https://github.com/MeshiShachaf)
 - **Daniel E. Licht** (`lichtphyz@gmail.com`)
