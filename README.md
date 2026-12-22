@@ -1,6 +1,6 @@
 # 4th-Order Control System: Ball & Beam Balancer
 
-A nested closed-loop PID control system built in C++ on Arduino to balance and position a ball along a beam with **±2 cm positioning accuracy**. Developed for Advanced Mechatronics at Santa Clara University.
+A nested closed-loop PID control system built in C++ across two Arduino microcontrollers to balance and position a ball along a beam with **±2 cm positioning accuracy**. Developed for Advanced Mechatronics at Santa Clara University.
 
 ## Demonstration Videos
 
@@ -11,18 +11,18 @@ A nested closed-loop PID control system built in C++ on Arduino to balance and p
 ---
 
 ## System Overview & Control Architecture
-Controlling a ball on a beam is an inherently unstable, 4th-order electromechanical system (ball acceleration $\ddot{x}$ depends on beam angle $\theta$, while $\ddot{\theta}$ depends on servo torque). To stabilize the ball at arbitrary setpoints, we implemented a **cascaded (nested) PID architecture**:
+Controlling a ball on a beam is an inherently unstable, 4th-order electromechanical system (ball acceleration $\ddot{x}$ depends on beam angle $\theta$, while $\ddot{\theta}$ is driven by shifting a sliding counterweight beneath the beam). To stabilize the ball at arbitrary setpoints, we implemented a **cascaded (nested) PID architecture** across two microcontrollers communicating over serial::
 
-- **Outer Loop (Position Control):** Reads ball distance along the beam via a **Time-of-Flight (ToF) sensor** and computes the target beam angle required to eliminate position error.
-- **Inner Loop (Beam Angle Control):** Drives a **micro servo actuator** to track the target beam angle rapidly and reject mechanical disturbances.
+- **Outer Loop — Ball Position Control (Arduino Mega 2560):** Reads ball distance from two **VL53L1X Time-of-Flight (ToF) sensors** mounted at opposite ends of the beam and computes the target beam angle ($\theta_{\text{set}}$) needed to eliminate position error.
+- **Inner Loop — Beam Angle Control (Arduino Uno R4 Wi-Fi):** Measures beam tilt via a third upward-facing **VL53L1X ToF sensor** and drives an **SG90 micro servo** coupled to a **rack-and-pinion counterweight** to track the target beam angle and reject mechanical disturbances.
 
----
+--- 
 
 ## Hardware & Fabrication
-- **Microcontroller:** Arduino (C++ real-time control loop)
-- **Sensors:** Time-of-Flight (ToF) distance sensor
-- **Actuators:** Micro servo motor
-- **Mechanical Structure:** Custom laser-cut linkages and structural beam paired with a 3D-printed counterweight/coin bucket (files located in `hardware/`).
+- **Microcontrollers:** Arduino Mega 2560 (outer position PID loop) + Arduino Uno R4 Wi-Fi (inner angle PID loop)
+- **Sensors:** 3× VL53L1X IR Time-of-Flight distance sensors (2× for ball tracking, 1× for beam angle)
+- **Actuators:** 1× SG90 micro servo motor (rack-and-pinion counterweight drive) + 2× ERM coin vibration motors (mounted on the beam to reduce static friction/stiction)
+- **Mechanical Structure:** Custom laser-cut parallel beam and support arches paired with a 3D-printed rack-and-pinion counterweight assembly (files located in `hardware/`).
 
 ---
 
