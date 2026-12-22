@@ -4,14 +4,8 @@ A nested closed-loop PID control system built in C++ on Arduino to balance and p
 
 ## Demonstration Videos
 
-### 1. Closed-Loop Position Tracking Run
-
-https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/beam_balancer_run.mp4?raw=true
-
-
-### 2. External Disturbance Rejection Response
-
-https://github.com/MeshiShachaf/ball-and-beam-pid-controller/blob/main/media/system_response_disterbance.mp4?raw=true
+- 🎥 **[Watch Closed-Loop Position Tracking Run](media/beam_balancer_run.mp4)** — Demonstrates the ball settling onto target setpoints along the beam using the nested PID controller.
+- 🎥 **[Watch External Disturbance Rejection Response](media/system_response_disterbance.mp4)** — Shows the system recovering and re-stabilizing the ball after manual physical disturbances.
 
 
 ---
